@@ -1,9 +1,36 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CoolWeatherApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Tema base da aplicação -->
+    <style name="Theme.CoolWeatherApp"
+        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Cores primárias -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Cores secundárias -->
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Barra de estado -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
     </style>
 
-    <style name="Theme.CoolWeatherApp" parent="Base.Theme.CoolWeatherApp" />
+    <!-- Tema Dia - Portrait -->
+    <style name="Theme.Day" parent="Theme.CoolWeatherApp">
+        <item name="android:windowBackground">@drawable/sunny_bg</item>
+    </style>
+
+    <!-- Tema Dia - Landscape -->
+    <style name="Theme.Day.Land" parent="Theme.CoolWeatherApp">
+        <item name="android:windowBackground">@drawable/sunny_bg_land</item>
+    </style>
+
+    <!-- Tema Noite - Portrait -->
+    <style name="Theme.Night" parent="Theme.CoolWeatherApp">
+        <item name="android:windowBackground">@drawable/night_bg</item>
+    </style>
+
+    <!-- Tema Noite - Landscape -->
+    <style name="Theme.Night.Land" parent="Theme.CoolWeatherApp">
+        <item name="android:windowBackground">@drawable/night_bg_land</item>
+    </style>
 </resources>
