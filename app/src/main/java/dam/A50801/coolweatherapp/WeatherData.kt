@@ -5,7 +5,13 @@ data class WeatherData(
     var longitude: String,
     var timezone: String,
     var current_weather: CurrentWeather,
-    var hourly: Hourly
+    var hourly: Hourly,
+    var daily: Daily
+)
+
+data class Daily(
+    var sunrise: ArrayList<String>,
+    var sunset: ArrayList<String>
 )
 
 data class CurrentWeather(

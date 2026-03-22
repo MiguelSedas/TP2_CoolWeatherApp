@@ -73,7 +73,9 @@ class MainActivity : AppCompatActivity() {
             append("https://api.open-meteo.com/v1/forecast?")
             append("latitude=${lat}&longitude=${lon}&")
             append("current_weather=true&")
-            append("hourly=temperature_2m,weathercode,pressure_msl,windspeed_10m")
+            append("hourly=temperature_2m,weathercode,pressure_msl,windspeed_10m&")
+            append("daily=sunrise,sunset&")
+            append("timezone=auto")
         }
         val url = URL(reqString)
         url.openStream().use {
@@ -81,8 +83,42 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun isDaytime(currentTime: String, sunrise: String, sunset: String): Boolean {
+        // Extrair apenas HH:MM de cada string "2026-03-22T13:30"
+        val currentParts = currentTime.split("T")[1].split(":")
+        val currentMinutes = currentParts[0].toInt() * 60 + currentParts[1].toInt()
+
+        val sunriseParts = sunrise.split("T")[1].split(":")
+        val sunriseMinutes = sunriseParts[0].toInt() * 60 + sunriseParts[1].toInt()
+
+        val sunsetParts = sunset.split("T")[1].split(":")
+        val sunsetMinutes = sunsetParts[0].toInt() * 60 + sunsetParts[1].toInt()
+
+        return currentMinutes in sunriseMinutes..sunsetMinutes
+    }
+
     private fun updateUI(request: WeatherData) {
         runOnUiThread {
+
+            // Calcular se é dia ou noite
+            day = isDaytime(
+                request.current_weather.time,
+                request.daily.sunrise[0],
+                request.daily.sunset[0]
+            )
+
+            // Atualizar o fundo dinamicamente
+            val container = findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.container)
+            val bgRes = when (resources.configuration.orientation) {
+                Configuration.ORIENTATION_LANDSCAPE -> {
+                    if (day) R.drawable.sunny_bg_land else R.drawable.night_bg_land
+                }
+                else -> {
+                    if (day) R.drawable.sunny_bg else R.drawable.night_bg
+                }
+            }
+            container.setBackgroundResource(bgRes)
+
             // Atualizar os TextViews com os dados da API
             val temperature = findViewById<TextView>(R.id.temperatureValue)
             val pressure = findViewById<TextView>(R.id.pressureValue)
@@ -111,6 +147,16 @@ class MainActivity : AppCompatActivity() {
             val resID = resources.getIdentifier(wImage, "drawable", packageName)
             if (resID != 0) {
                 weatherImage.setImageResource(resID)
+            }
+
+            // Mudar a cor do ícone consoante dia/noite
+            if (day) {
+                weatherImage.setColorFilter(null) // cor original (preto)
+            } else {
+                weatherImage.setColorFilter(
+                    android.graphics.Color.WHITE,
+                    android.graphics.PorterDuff.Mode.SRC_IN
+                )
             }
         }
     }
