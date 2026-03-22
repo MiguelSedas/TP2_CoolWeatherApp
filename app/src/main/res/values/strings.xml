@@ -1,3 +1,19 @@
 <resources>
-    <string name="app_name">Cool Weather App</string>
+    <string name="app_name">Cool Weather APP</string>
+    <string name="weather_icon">Weather Icon</string>
+    <string name="temperature_default">--°C</string>
+    <string name="pressure_default">-- hPa</string>
+    <string name="wind_speed_default">-- km/h</string>
+    <string name="wind_direction_default">--°</string>
+    <string name="time_default">--</string>
+    <string name="latitude_hint">Latitude</string>
+    <string name="longitude_hint">Longitude</string>
+    <string name="update_button">Update</string>
+    <string name="latitude_label">Latitude</string>
+    <string name="longitude_label">Longitude</string>
+    <string name="pressure_label">Sea Level Pressure</string>
+    <string name="wind_direction_label">Wind Direction</string>
+    <string name="wind_speed_label">Wind Speed</string>
+    <string name="temperature_label">Temperature</string>
+    <string name="time_label">Time</string>
 </resources>
